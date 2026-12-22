@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string
+  year: string
+  summary: string
+  tags: string[]
+  primaryHref: string
+  primaryLabel: string
+  primaryExternal?: boolean
+  secondaryHref?: string
+  secondaryLabel?: string
+}
+
+const {
+  title,
+  year,
+  summary,
+  tags,
+  primaryHref,
+  primaryLabel,
+  primaryExternal = false,
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props
+---
+
+<article class="rounded-3xl border border-pale-pink dark:border-outer-space hover:border-metallic-red dark:hover:border-cadmium-orange transition-colors p-7 md:p-9 flex flex-col justify-between gap-6 bg-white/60 dark:bg-yankees-blue/35">
+  <div class="space-y-4">
+    <div class="flex items-center gap-4">
+      <h3 class="text-xl font-semibold leading-snug">
+        <a
+          href={primaryHref}
+          target={primaryExternal ? '_blank' : undefined}
+          rel={primaryExternal ? 'noopener noreferrer' : undefined}
+          class="no-underline hover:underline"
+        >
+          {title}
+        </a>
+      </h3>
+      <span class="h-px flex-1 bg-pale-pink dark:bg-outer-space" aria-hidden="true" />
+      <span class="text-base tabular-nums text-taupe-gray dark:text-cultured shrink-0">{year}</span>
+    </div>
+
+    {tags.length > 0 && (
+      <ul class="flex flex-wrap gap-2" aria-label="Technologies">
+        {tags.map((tag) => (
+          <li class="text-xs font-medium px-2.5 py-1 rounded-full bg-misty-rose text-metallic-red dark:bg-onyx dark:text-pale-pink">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <p class="text-base leading-relaxed text-outer-space dark:text-cultured/90">
+      {summary}
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-base font-medium">
+    <a
+      href={primaryHref}
+      target={primaryExternal ? '_blank' : undefined}
+      rel={primaryExternal ? 'noopener noreferrer' : undefined}
+      class="no-underline hover:underline text-metallic-red dark:text-cadmium-orange inline-flex items-center gap-1.5"
+    >
+      <span>{primaryLabel}</span>
+      <span aria-hidden="true">{primaryExternal ? '↗' : '→'}</span>
+    </a>
+
+    {secondaryHref && secondaryLabel && (
+      <a
+        href={secondaryHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="no-underline hover:underline text-taupe-gray dark:text-cultured/80 inline-flex items-center gap-1"
+      >
+        <span>{secondaryLabel}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    )}
+  </div>
+</article>

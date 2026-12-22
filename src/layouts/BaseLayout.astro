@@ -1,0 +1,95 @@
+---
+import SpeedInsights from '@vercel/speed-insights/astro'
+import Header from '$components/Header.astro'
+import Footer from '$components/Footer.astro'
+import '$styles/global.css'
+
+interface Props {
+  lang: 'en' | 'pt-br'
+  title: string
+  description: string
+  ogType?: 'website' | 'article'
+}
+
+const { lang, title, description, ogType = 'website' } = Astro.props
+const htmlLang = lang === 'pt-br' ? 'pt-BR' : 'en'
+const ogLocale = lang === 'pt-br' ? 'pt_BR' : 'en_US'
+const siteOrigin = 'https://rubenslop.es'
+const subpath = Astro.url.pathname.replace(/^\/(en|pt-br)(?=\/|$)/, '')
+const canonicalUrl = `${siteOrigin}/${lang}${subpath}`
+const enAltUrl = `${siteOrigin}/en${subpath}`
+const ptAltUrl = `${siteOrigin}/pt-br${subpath}`
+---
+
+<script is:inline>
+function getTheme() {
+  return typeof localStorage !== `undefined` && `theme` in localStorage
+    ? localStorage.getItem(`theme`)
+    : getPrefersColorScheme()
+}
+
+function getPrefersColorScheme() {
+  if (typeof window === `undefined`) return ``
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? `dark`
+    : ``
+}
+
+function lightsOut() {
+  typeof document !== `undefined` && document.documentElement.classList.add(`dark`)
+  if (typeof localStorage !== `undefined`) localStorage.theme = `dark`
+}
+
+function letThereBeLight() {
+  typeof document !== `undefined` && document.documentElement.classList.remove(`dark`)
+  if (typeof localStorage !== `undefined`) localStorage.theme = `light`
+}
+
+getTheme() === `light` ? letThereBeLight() : lightsOut()
+</script>
+
+<html lang={htmlLang} class="font-figtree bg-metallic-red">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enAltUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={ptAltUrl} />
+    <link rel="alternate" hreflang="x-default" href={enAltUrl} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:site_name" content="Rubens Lopes" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </head>
+
+  <body class="bg-snow dark:bg-dark-gunmetal text-lg text-eerie-black dark:text-white">
+    <div class="flex min-h-screen flex-col items-center">
+      <Header />
+
+      <main class="flex-1 w-full">
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+    <SpeedInsights />
+  </body>
+</html>

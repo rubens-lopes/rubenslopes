@@ -1,70 +1,25 @@
 ---
-import SpeedInsights from '@vercel/speed-insights/astro'
-import Header from '$components/Header.astro'
+import BaseLayout from '$layouts/BaseLayout.astro'
 import About from '$components/About.astro'
-import Footer from '$components/Footer.astro'
-import '$styles/global.css'
+import ProjectsSection from '$components/ProjectsSection.astro'
+import { useTranslations } from '$i18n/utils'
 
-const lang = Astro.currentLocale ?? 'en'
-const validLocales = ['en', 'pt-br']
-if (!validLocales.includes(lang)) {
+const rawLang = Astro.currentLocale ?? 'en'
+const validLocales = ['en', 'pt-br'] as const
+if (!validLocales.includes(rawLang as 'en' | 'pt-br')) {
   return Astro.redirect('/en')
 }
+const lang = rawLang as 'en' | 'pt-br'
+const t = useTranslations(lang)
 ---
 
-<script is:inline>
-function getTheme() {
-  return typeof localStorage !== `undefined` && `theme` in localStorage
-    ? localStorage.getItem(`theme`)
-    : getPrefersColorScheme()
-}
-
-function getPrefersColorScheme() {
-  if (typeof window === `undefined`) return ``
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? `dark`
-    : ``
-}
-
-function lightsOut() {
-  typeof document !== `undefined` && document.documentElement.classList.add(`dark`)
-  if (typeof localStorage !== `undefined`) localStorage.theme = `dark`
-}
-
-function letThereBeLight() {
-  typeof document !== `undefined` && document.documentElement.classList.remove(`dark`)
-  if (typeof localStorage !== `undefined`) localStorage.theme = `light`
-}
-
-getTheme() === `light` ? letThereBeLight() : lightsOut()
-</script>
-
-<html lang={lang === 'pt-br' ? 'pt-BR' : lang} class="font-figtree bg-metallic-red">
-	<head>
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
-
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-		<title>Rubens Lopes &lt;Software Engineer /&gt;</title>
-	</head>
-
-	<body class="bg-snow dark:bg-dark-gunmetal text-lg text-eerie-black dark:text-white">
-		<div class="flex min-h-screen flex-col items-center">
-			<Header />
-
-			<main class="flex-1">
-				<About />
-			</main>
-
-			<Footer />
-		</div>
-		<SpeedInsights />
-	</body>
-</html>
+<BaseLayout
+  {lang}
+  title={t('seo.home.title')}
+  description={t('seo.home.description')}
+>
+  <div class="space-y-16 py-6 md:py-10">
+    <About />
+    <ProjectsSection {lang} />
+  </div>
+</BaseLayout>

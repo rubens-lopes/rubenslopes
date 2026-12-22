@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '$layouts/BaseLayout.astro'
+import { useTranslations } from '$i18n/utils'
+
+const rawLang = Astro.currentLocale ?? Astro.params.lang ?? 'en'
+const slug = Astro.params.slug ?? ''
+const validLocales = ['en', 'pt-br'] as const
+if (!validLocales.includes(rawLang as 'en' | 'pt-br')) {
+  return Astro.redirect(`/en/projects/${slug}`)
+}
+const lang = rawLang as 'en' | 'pt-br'
+const t = useTranslations(lang)
+
+const entries = await getCollection(
+  'projects',
+  (entry) => entry.data.lang === lang && entry.data.slug === slug,
+)
+const entry = entries[0]
+if (!entry) {
+  return Astro.redirect(`/${lang}`)
+}
+
+const { Content } = await render(entry)
+---
+
+<BaseLayout
+  {lang}
+  title={`${entry.data.cardTitle} — Rubens Lopes`}
+  description={entry.data.summary}
+  ogType="article"
+>
+  <article class="container mx-auto py-8 md:py-12 max-w-3xl space-y-8">
+    <a
+      href={`/${lang}`}
+      class="no-underline hover:underline text-metallic-red dark:text-cadmium-orange inline-flex items-center gap-2 text-base font-medium"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{t('projects.back')}</span>
+    </a>
+
+    <header class="space-y-4">
+      <h1 class="text-2xl md:text-3xl font-bold leading-tight">{entry.data.title}</h1>
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-taupe-gray dark:text-cultured/80">
+        <span>{entry.data.dateLabel}</span>
+        {entry.data.externalUrl && (
+          <a
+            href={entry.data.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="no-underline hover:underline text-metallic-red dark:text-cadmium-orange font-medium inline-flex items-center gap-1"
+          >
+            <span>{t('projects.visit-site')}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+
+      <ul class="flex flex-wrap gap-2" aria-label="Technologies">
+        {entry.data.tags.map((tag) => (
+          <li class="text-xs font-medium px-2.5 py-1 rounded-full bg-misty-rose text-metallic-red dark:bg-onyx dark:text-pale-pink">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <div class="prose-case-study">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

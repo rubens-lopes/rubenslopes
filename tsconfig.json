@@ -9,6 +9,9 @@
       "$components/*": [
         "src/components/*"
       ],
+      "$layouts/*": [
+        "src/layouts/*"
+      ],
       "$svgs/*": [
         "src/svgs/*"
       ],
