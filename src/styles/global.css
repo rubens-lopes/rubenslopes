@@ -39,4 +39,44 @@
   .switch {
     @apply p-1 bg-cultured rounded-lg flex has-[:focus]:bg-misty-rose has-[:hover]:bg-misty-rose dark:bg-outer-space dark:has-[:hover]:bg-taupe-gray dark:has-[:focus]:bg-taupe-gray;
   }
+
+  .prose-case-study {
+    @apply space-y-5 leading-relaxed text-eerie-black dark:text-cultured/95;
+  }
+
+  .prose-case-study h2 {
+    @apply text-xl md:text-2xl font-semibold pt-5 pb-1 border-b border-pale-pink dark:border-outer-space;
+  }
+
+  .prose-case-study h3 {
+    @apply text-lg font-semibold pt-3;
+  }
+
+  .prose-case-study ul {
+    @apply list-disc pl-6 space-y-2;
+  }
+
+  .prose-case-study ol {
+    @apply list-decimal pl-6 space-y-2;
+  }
+
+  .prose-case-study blockquote {
+    @apply border-l-4 border-cadmium-orange pl-4 py-1 italic text-outer-space dark:text-cultured/85 bg-cultured/60 dark:bg-yankees-blue/40 rounded-r-lg;
+  }
+
+  .prose-case-study code {
+    @apply px-1.5 py-0.5 rounded bg-cultured dark:bg-onyx text-sm font-mono;
+  }
+
+  .prose-case-study table {
+    @apply w-full border-collapse text-base my-4;
+  }
+
+  .prose-case-study th {
+    @apply text-left font-semibold p-3 border-b-2 border-pale-pink dark:border-outer-space bg-cultured/70 dark:bg-yankees-blue/50;
+  }
+
+  .prose-case-study td {
+    @apply p-3 border-b border-pale-pink/70 dark:border-outer-space/70 align-top;
+  }
 }

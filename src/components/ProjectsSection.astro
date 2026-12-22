@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content'
+import { useTranslations } from '$i18n/utils'
+import ProjectCard from './ProjectCard.astro'
+
+interface Props {
+  lang: 'en' | 'pt-br'
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const caseStudies = (await getCollection('projects', (entry) => entry.data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order)
+---
+
+<section class="container mx-auto space-y-8" aria-labelledby="projects-heading">
+  <div class="flex items-center gap-3">
+    <span class="size-2.5 rounded-full bg-cadmium-orange shrink-0" aria-hidden="true" />
+    <h2 id="projects-heading" class="text-2xl font-semibold shrink-0">{t('projects.heading')}</h2>
+    <span class="h-px flex-1 bg-pale-pink dark:bg-outer-space" aria-hidden="true" />
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {caseStudies.map((entry) => (
+      <ProjectCard
+        title={entry.data.cardTitle}
+        year={entry.data.year}
+        summary={entry.data.summary}
+        tags={entry.data.tags}
+        primaryHref={`/${lang}/projects/${entry.data.projectSlug}`}
+        primaryLabel={t('projects.read-case-study')}
+        secondaryHref={entry.data.externalUrl}
+        secondaryLabel={entry.data.externalUrl ? t('projects.visit-site') : undefined}
+      />
+    ))}
+
+    <ProjectCard
+      title={t('projects.superpowers.title')}
+      year={t('projects.superpowers.year')}
+      summary={t('projects.superpowers.summary')}
+      tags={['Claude Code', 'TDD', 'Git Worktrees', 'Talk']}
+      primaryHref="https://rubens-lopes.github.io/superpowers-101/"
+      primaryLabel={t('projects.superpowers.cta')}
+      primaryExternal={true}
+    />
+  </div>
+</section>

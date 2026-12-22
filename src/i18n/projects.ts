@@ -1,0 +1,28 @@
+export const projects = {
+  en: {
+    'seo.home.title': `Rubens Lopes <Software Engineer />`,
+    'seo.home.description': `Senior Software Engineer with 15+ years in C#/.NET and TypeScript — incremental .NET modernization, MCP servers, AI-assisted delivery, and automated testing.`,
+    'seo.privacy.description': `Privacy Policy for rubenslop.es covering functional cookies, anonymous Vercel analytics, and GDPR/LGPD rights.`,
+    'projects.heading': `Selected work & case studies`,
+    'projects.read-case-study': `Read case study`,
+    'projects.visit-site': `Visit live product`,
+    'projects.back': `Back to home`,
+    'projects.superpowers.title': `Superpowers 101`,
+    'projects.superpowers.year': `2026`,
+    'projects.superpowers.summary': `Interactive presentation on structured AI-assisted software engineering with Claude Code — covering specs, TDD, isolated git worktrees, and disciplined agent workflows.`,
+    'projects.superpowers.cta': `View presentation`,
+  },
+  'pt-br': {
+    'seo.home.title': `Rubens Lopes <Software Engineer />`,
+    'seo.home.description': `Engenheiro de Software Sênior com mais de 15 anos em C#/.NET e TypeScript — modernização incremental em .NET, servidores MCP, entrega assistida por IA e testes automatizados.`,
+    'seo.privacy.description': `Política de Privacidade de rubenslop.es detalhando cookies funcionais, métricas anônimas da Vercel e direitos sob LGPD/GDPR.`,
+    'projects.heading': `Trabalhos e estudos de caso`,
+    'projects.read-case-study': `Ler estudo de caso`,
+    'projects.visit-site': `Acessar produto`,
+    'projects.back': `Voltar ao início`,
+    'projects.superpowers.title': `Superpowers 101`,
+    'projects.superpowers.year': `2026`,
+    'projects.superpowers.summary': `Apresentação interativa sobre engenharia de software estruturada com agentes no Claude Code — cobrindo especificações, TDD, git worktrees isoladas e fluxos disciplinados.`,
+    'projects.superpowers.cta': `Ver apresentação`,
+  },
+}
