@@ -1,5 +1,5 @@
 ---
-slug: "fofukilos"
+projectSlug: "fofukilos"
 lang: "en"
 cardTitle: "FofuKilos"
 title: "FofuKilos — A solo .NET 10 & SolidJS micro SaaS shipped with coding agents and strict CI gates"

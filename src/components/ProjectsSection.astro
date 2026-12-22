@@ -28,7 +28,7 @@ const caseStudies = (await getCollection('projects', (entry) => entry.data.lang 
         year={entry.data.year}
         summary={entry.data.summary}
         tags={entry.data.tags}
-        primaryHref={`/${lang}/projects/${entry.data.slug}`}
+        primaryHref={`/${lang}/projects/${entry.data.projectSlug}`}
         primaryLabel={t('projects.read-case-study')}
         secondaryHref={entry.data.externalUrl}
         secondaryLabel={entry.data.externalUrl ? t('projects.visit-site') : undefined}

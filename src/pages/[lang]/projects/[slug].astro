@@ -14,7 +14,7 @@ const t = useTranslations(lang)
 
 const entries = await getCollection(
   'projects',
-  (entry) => entry.data.lang === lang && entry.data.slug === slug,
+  (entry) => entry.data.lang === lang && entry.data.projectSlug === slug,
 )
 const entry = entries[0]
 if (!entry) {
