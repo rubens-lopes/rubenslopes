@@ -10,7 +10,7 @@ const t = useTranslations(Astro.currentLocale)
 
   <p set:html={t(`about.first-paragraph`)} />
 
-  <p>{t(`about.second-paragraph`)}</p>
+  <p set:html={t(`about.second-paragraph`)} />
 
   <p>{t(`about.third-paragraph`)}</p>
 </div>
